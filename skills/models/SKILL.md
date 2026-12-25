@@ -1,6 +1,6 @@
 ---
 name: models
-description: Show or change which model each frugal agent runs on, per project. Use when the user wants to see the current tier-to-model mapping, move an agent to a different model (e.g. scout to sonnet), or reset overrides. Triggers on "frugal models", "change router models", "which model does scout use".
+description: See or change the model behind each frugal agent, per project. Use when the user wants to see the current tier-to-model mapping, move an agent to a different model (e.g. scout to sonnet), or reset overrides. Triggers on "frugal models", "change router models", "which model does scout use".
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ project's `.claude/routing-overrides.md`, which the routing policy reads first.
 Overrides work because the Agent tool accepts a `model` parameter per spawn - no
 plugin files are ever edited.
 
-Valid agents: `scout`, `extractor`, `mechanic`, `builder`, `sage`.
+Valid agents: `scout`, `extractor`, `mechanic`, `builder`, `analyst`, `sage`.
 Valid models: `haiku`, `sonnet`, `opus`, `fable`.
 
 ## No arguments: show the mapping

@@ -1,4 +1,5 @@
 {
+  "description": "Frugal's guards. They inject the routing policy, stop the main model exploring or spawning expensive agents when a cheap worker fits, keep sensitive data out of workers, enforce the budget and reply caps, and log token usage locally. They read hook input and local files only; nothing is sent anywhere.",
   "hooks": {
     "SessionStart": [
       {
@@ -15,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'FRUGAL ROUTING ACTIVE — one-shot deterministic tool first, then cheapest capable agent (scout/extractor -> mechanic/builder -> main loop). Bright line: 3+ inline search/list/read operations on one question = you are exploring inline, delegate to scout/extractor instead. Escalate only on verified failure.'"
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/toggle.py\""
           },
           {
             "type": "command",
@@ -49,6 +50,15 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/guard_sensitive.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/guard_tier.py\""
           }
         ]
       },
